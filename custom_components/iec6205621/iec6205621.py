@@ -41,6 +41,7 @@ class IEC6205621:
             formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
             ch.setFormatter(formatter)
             self.logger.addHandler(ch)
+        self.logger.debug(port)
         
     def update(self):
         count=0

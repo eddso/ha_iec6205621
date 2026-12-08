@@ -1,6 +1,6 @@
 from iec6205621 import IEC6205621, iecError
 
-api = IEC6205621('/dev/ttyUSB0')
+api = IEC6205621('/dev/serial/by-id/usb-1a86_USB2.0-Serial-if00-port0', None)
 try:
     api.update()
     print("manufacturer: ", api.manufacturer)

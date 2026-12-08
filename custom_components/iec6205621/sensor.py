@@ -1,33 +1,39 @@
 """The sensor entity for the iec6205621 integration."""
 from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
     SensorStateClass,
 )
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_DEVICE, UnitOfEnergy
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
+    DataUpdateCoordinator,
 )
 
 from . import DOMAIN
+from .iec6205621 import IEC6205621
+
+if TYPE_CHECKING:
+    from . import IEC6205621ConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
-    hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
+    hass: HomeAssistant,
+    entry: IEC6205621ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Initialize the integration."""
-    coordinator = hass.data[DOMAIN][entry.entry_id]
-    device = entry.data[CONF_DEVICE]
-    if (device := entry.data[CONF_DEVICE]) is None:
-        device = entry.entry_id
+    coordinator = entry.runtime_data
+    device = entry.data[CONF_DEVICE] or entry.entry_id
 
     entities = []
     for sensor in coordinator.data.sensors:
@@ -38,7 +44,12 @@ async def async_setup_entry(
 
 class OBISMeter(CoordinatorEntity, SensorEntity): 
     """Class for a sensor."""
-    def __init__(self, coordinator, device, sensor):
+    def __init__(
+        self,
+        coordinator: DataUpdateCoordinator[IEC6205621],
+        device: str,
+        sensor: str,
+    ) -> None:
         """Initialize an sensor."""
         super().__init__(coordinator)
         self._sensor = sensor
@@ -66,6 +77,6 @@ class OBISMeter(CoordinatorEntity, SensorEntity):
     def native_value(self):
         """Return the state of the sensor."""
         value = self.coordinator.data.sensors[self._sensor]['value']
-        _LOGGER.debug("%s %f", self._sensor, value)
-        
+        _LOGGER.debug("%s: %s", self._sensor, value)
+
         return value

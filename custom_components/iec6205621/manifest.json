@@ -1,11 +1,13 @@
 {
     "domain": "iec6205621",
     "name": "IEC 62056-21",
-    "config_flow": true,
-    "documentation": "https://www.home-assistant.io/integrations/iec6205621",
-    "requirements": ["pyserial==3.5"],
+    "categories": ["energy.meters_monitoring"],
     "codeowners": ["@eddso"],
+    "config_flow": true,
+    "connectivity": ["serial"],
+    "documentation": "https://github.com/eddso/ha_iec6205621#readme",
+    "integration_type": "device",
     "iot_class": "local_polling",
-    "version": "0.0.1",
-    "loggers": ["iec6205621"]
+    "issue_tracker": "https://github.com/eddso/ha_iec6205621/issues",
+    "version": "0.0.2"
 }

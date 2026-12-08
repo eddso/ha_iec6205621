@@ -5,8 +5,10 @@
         },
         "step": {
             "user": {
+                "title": "IEC 62056-21",
+                "description": "Gib den seriellen Port an, an dem der IEC 62056-21 Lesekopf angeschlossen ist. Empfohlen ist der stabile Pfad /dev/serial/by-id/...",
                 "data": {
-                    "device": "Serial port"
+                    "device": "Serieller Port"
                 }
             }
         }

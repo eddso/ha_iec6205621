@@ -2,6 +2,8 @@
   "config": {
     "step": {
       "user": {
+        "title": "IEC 62056-21",
+        "description": "Enter the serial port your IEC 62056-21 optical read head is connected to. The stable /dev/serial/by-id/... path is recommended.",
         "data": {
           "device": "[%key:common::config_flow::data::device%]"
         }
